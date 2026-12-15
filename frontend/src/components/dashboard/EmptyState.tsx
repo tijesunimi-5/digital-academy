@@ -10,24 +10,26 @@ interface EmptyStateProps {
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
-  title = 'No active lessons assigned',
-  description = "You don't have any lessons scheduled for today yet. Explore our courses or check back later.",
+  title = 'No lesson assigned for today',
+  description = "You don't have any lessons scheduled yet. Explore available courses to begin your learning streak.",
   actionLabel = 'Explore Courses',
   actionHref = '/learn',
 }) => {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-8 md:p-12 text-center max-w-2xl mx-auto shadow-sm my-8">
-      <div className="w-16 h-16 rounded-full bg-brand-navy/5 text-brand-navy flex items-center justify-center mx-auto mb-4 border border-brand-navy/10">
-        <BookOpen className="w-8 h-8" />
+    <div className="mx-auto my-6 max-w-xl rounded-card border border-dashed border-[#D8D9DD] bg-white p-8 sm:p-10 text-center shadow-subtle">
+      <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-[14px] bg-brand-gold-tint text-brand-gold-text">
+        <BookOpen className="h-7 w-7" />
       </div>
-      <h3 className="text-xl font-bold text-brand-navy mb-2">{title}</h3>
-      <p className="text-slate-600 mb-6 text-sm md:text-base leading-relaxed">{description}</p>
-      <Link
-        href={actionHref}
-        className="inline-flex items-center gap-2 bg-brand-navy text-white px-6 py-3 rounded-xl font-medium text-sm hover:bg-brand-navy-light transition-colors shadow-sm"
-      >
-        {actionLabel}
-      </Link>
+      <h3 className="text-[18px] font-bold text-brand-navy">{title}</h3>
+      <p className="mt-2 text-[13px] leading-relaxed text-brand-muted">{description}</p>
+      <div className="mt-6">
+        <Link
+          href={actionHref}
+          className="inline-flex items-center gap-2 rounded-[9px] bg-brand-navy px-5 py-2.5 text-[12.5px] font-bold text-white hover:bg-brand-navy-light transition-colors"
+        >
+          {actionLabel}
+        </Link>
+      </div>
     </div>
   )
 }
@@ -38,23 +40,26 @@ interface ErrorStateProps {
 }
 
 export const ErrorState: React.FC<ErrorStateProps> = ({
-  message = 'Unable to load your learning dashboard. Please check your network connection.',
+  message = 'Unable to load your learning progress. Please try again.',
   onRetry,
 }) => {
   return (
-    <div className="bg-red-50 rounded-2xl border border-red-200 p-8 text-center max-w-2xl mx-auto shadow-sm my-8">
-      <div className="w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4 border border-red-200">
-        <AlertCircle className="w-8 h-8" />
+    <div className="mx-auto my-6 max-w-xl rounded-card border border-[#F5C7CA] bg-brand-red-bg p-8 text-center shadow-subtle">
+      <div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-[14px] bg-white text-brand-red border border-[#F5C7CA]">
+        <AlertCircle className="h-7 w-7" />
       </div>
-      <h3 className="text-xl font-bold text-red-900 mb-2">Something went wrong</h3>
-      <p className="text-red-700 mb-6 text-sm leading-relaxed">{message}</p>
+      <h3 className="text-[18px] font-bold text-[#8E232A]">Unable to load dashboard</h3>
+      <p className="mt-2 text-[13px] leading-relaxed text-[#A72D35]">{message}</p>
       {onRetry && (
-        <button
-          onClick={onRetry}
-          className="inline-flex items-center gap-2 bg-red-700 text-white px-6 py-2.5 rounded-xl font-medium text-sm hover:bg-red-800 transition-colors shadow-sm"
-        >
-          <RefreshCw className="w-4 h-4" /> Try Again
-        </button>
+        <div className="mt-6">
+          <button
+            onClick={onRetry}
+            className="inline-flex items-center gap-2 rounded-[9px] bg-brand-red px-5 py-2.5 text-[12.5px] font-bold text-white hover:brightness-95 transition-all"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            <span>Retry</span>
+          </button>
+        </div>
       )}
     </div>
   )

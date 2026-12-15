@@ -31,6 +31,7 @@ export interface ProgressDimension {
 
 export interface SystemProgress {
   overallPercentage: number
+  weeklyTrendText?: string
   headline: string
   supportingText: string
   dimensions: ProgressDimension[]
@@ -46,15 +47,26 @@ export interface Lesson {
   title: string
   subject: string // "Physics", "Mathematics", "Chemistry", "Biology", etc.
   subjectBadgeColor?: string
+  bannerTheme?: 'navy' | 'gold' | 'slate' | 'plum'
   topic: string
   description: string
   durationMinutes: number
   thumbnailUrl: string
   progressPercentage?: number
+  resumeTimestamp?: string
   isWatched?: boolean
   highlights: LessonHighlight[]
   instructorName?: string
   videoUrl?: string
+}
+
+export interface PracticeAttempt {
+  id: string
+  subject: string
+  topic: string
+  questionsCount: number
+  scorePercentage: number
+  dateLabel: string
 }
 
 export interface QuestionPracticeSummary {
@@ -63,8 +75,10 @@ export interface QuestionPracticeSummary {
   currentSubject: string
   currentTopic: string
   accuracyPercentage: number
+  accuracyTrendText?: string
   recommendedSetId: string
   estimatedTimeMinutes: number
+  recentAttempts?: PracticeAttempt[]
 }
 
 export interface AreaOfFocus {

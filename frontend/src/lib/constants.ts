@@ -1,6 +1,7 @@
 export const APP_CONFIG = {
   name: 'Digital Academy',
-  tagline: 'Master your subjects block by block',
+  shortMark: 'DA',
+  tagline: 'Learn. Practise. Excel.',
   colors: {
     navy: '#0B1F44',
     gold: '#D4AF37',

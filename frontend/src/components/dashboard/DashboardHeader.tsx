@@ -1,75 +1,100 @@
 import React from 'react'
-import { Flame, Calendar, Award } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, Flame, Check } from 'lucide-react'
 import { StudentProfile, LearningStreak } from '@/types/dashboard'
 
 interface DashboardHeaderProps {
   student: StudentProfile
   streak: LearningStreak
+  primaryLessonId?: string
 }
 
-export const DashboardHeader: React.FC<DashboardHeaderProps> = ({ student, streak }) => {
-  const currentDateFormatted = new Date().toLocaleDateString('en-US', {
-    weekday: 'long',
-    month: 'short',
-    day: 'numeric',
-  })
+export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
+  student,
+  streak,
+  primaryLessonId,
+}) => {
+  const ctaHref = primaryLessonId ? `/learn/${primaryLessonId}` : '/learn'
 
   return (
-    <div className="bg-gradient-to-r from-brand-navy via-brand-navy-dark to-brand-navy rounded-3xl p-6 md:p-8 text-white shadow-card relative overflow-hidden border border-brand-navy-light/30">
-      {/* Subtle background glow effect */}
-      <div className="absolute -right-16 -top-16 w-64 h-64 bg-brand-gold/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
-        {/* Welcome Section */}
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider uppercase text-brand-gold">
-            <Calendar className="w-3.5 h-3.5" />
-            <span>{currentDateFormatted}</span>
+    <section className="hero-rings rounded-hero bg-gradient-to-br from-[#071530] via-[#0B1F44] to-[#1D3668] p-6 sm:p-7 lg:px-8 lg:py-7 text-white shadow-card border border-brand-navy-light/30">
+      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        {/* Left: Welcome Identity & Primary Action */}
+        <div className="max-w-[580px] space-y-2.5">
+          <div className="text-[10px] font-extrabold uppercase tracking-[1.7px] text-brand-gold">
+            {student.gradeOrCohort || 'YOUR LEARNING JOURNEY'}
           </div>
 
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight">
-            Welcome back, <span className="text-white underline decoration-brand-gold decoration-2 underline-offset-4">{student.firstName}</span>
-          </h1>
+          <h2 className="text-[22px] sm:text-[26px] lg:text-[28px] font-extrabold leading-[1.15] tracking-tight text-white">
+            Welcome back, {student.firstName}.
+          </h2>
 
-          <p className="text-slate-300 text-sm md:text-base max-w-xl">
-            {student.gradeOrCohort || 'Digital Academy Student'} • Ready to continue your learning journey today?
+          <p className="text-[13px] sm:text-[13.5px] leading-relaxed text-slate-300 max-w-[520px]">
+            Small consistent steps today build mastery tomorrow. Continue today&apos;s lesson or sharpen your skills with targeted practice.
           </p>
+
+          <div className="pt-2 flex flex-wrap items-center gap-3">
+            <Link
+              href={ctaHref}
+              className="inline-flex items-center gap-2 rounded-[9px] bg-brand-gold px-4 py-2.5 text-[12.5px] font-extrabold text-brand-navy hover:brightness-95 transition-all shadow-gold-glow"
+            >
+              <span>{primaryLessonId ? "Continue Today's Lesson" : 'Explore Courses'}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/practice"
+              className="inline-flex items-center gap-2 rounded-[9px] border border-white/20 bg-white/[0.08] px-4 py-2.5 text-[12.5px] font-semibold text-white hover:bg-white/[0.14] transition-colors"
+            >
+              Practice Questions
+            </Link>
+          </div>
         </div>
 
-        {/* Learning Streak Card */}
-        <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 md:p-5 flex items-center gap-4 hover:bg-white/15 transition-all">
-          <div className="w-12 h-12 md:w-14 md:h-14 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-gold-glow shrink-0">
-            <Flame className="w-7 h-7 md:w-8 md:h-8 text-brand-navy fill-brand-navy" />
+        {/* Right: Learning Streak Widget */}
+        <div className="w-full lg:w-auto lg:min-w-[245px] rounded-[15px] border border-white/15 bg-white/[0.08] backdrop-blur-md p-4 sm:p-5">
+          <div className="flex items-center gap-3.5">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] bg-gradient-to-br from-brand-gold-soft to-[#B68B11] text-brand-navy shadow-gold-glow">
+              <Flame className="h-6 w-6 fill-brand-navy text-brand-navy" />
+            </div>
+            <div>
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-[26px] font-black leading-none tracking-tight text-white">
+                  {streak.count}
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-gold-soft">
+                  {streak.count === 1 ? 'Day' : 'Days'}
+                </span>
+              </div>
+              <div className="mt-1 text-[12px] font-semibold text-slate-200">{streak.unit}</div>
+            </div>
           </div>
 
-          <div className="space-y-1">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl md:text-3xl font-extrabold text-white">{streak.count}</span>
-              <span className="text-xs font-medium text-brand-gold uppercase tracking-wider">Days</span>
-            </div>
-            <p className="text-xs font-semibold text-slate-200">{streak.unit}</p>
-
-            {/* Weekly activity pills */}
-            {streak.weeklyHistory && streak.weeklyHistory.length > 0 && (
-              <div className="flex items-center gap-1 pt-1.5">
-                {streak.weeklyHistory.map((item, idx) => (
+          {streak.weeklyHistory && streak.weeklyHistory.length > 0 && (
+            <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center justify-between gap-1.5">
+              {streak.weeklyHistory.map((item) => (
+                <div
+                  key={item.day}
+                  title={`${item.day}: ${item.active ? 'Qualifying activity completed' : 'No activity yet'}`}
+                  className="flex flex-col items-center gap-1"
+                >
                   <div
-                    key={idx}
-                    title={`${item.day}: ${item.active ? 'Completed activity' : 'No activity'}`}
-                    className={`w-4 h-4 rounded-full text-[9px] font-bold flex items-center justify-center ${
+                    className={`grid h-5 w-5 place-items-center rounded-full text-[9px] font-bold ${
                       item.active
-                        ? 'bg-brand-gold text-brand-navy shadow-sm'
-                        : 'bg-white/20 text-slate-400'
+                        ? 'bg-brand-gold text-brand-navy'
+                        : 'bg-white/15 text-slate-400'
                     }`}
                   >
-                    {item.day.charAt(0)}
+                    {item.active ? <Check className="h-3 w-3 stroke-[3]" /> : item.day.charAt(0)}
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
+                  <span className="text-[9px] font-medium text-slate-300/80">
+                    {item.day.slice(0, 1)}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
-    </div>
+    </section>
   )
 }

@@ -2,182 +2,236 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ArrowLeft, Video, BookOpen, Layers, HelpCircle, CheckCircle2 } from 'lucide-react'
+import { Video, BookOpen, Layers, HelpCircle, FileText, ArrowRight } from 'lucide-react'
 import { MOCK_DASHBOARD_DATA } from '@/services/dashboardService'
 
-export default function StudentProgressPage() {
-  const { progress } = MOCK_DASHBOARD_DATA
+const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
+  video: Video,
+  'book-open': BookOpen,
+  layers: Layers,
+  'help-circle': HelpCircle,
+  'file-text': FileText,
+}
 
-  const detailedMetrics = [
-    {
-      id: 'video_watching',
-      title: 'Video Watching',
-      description: 'Hours watched across all subscribed subjects',
-      icon: Video,
-      color: 'bg-blue-500',
-      percentage: 78,
-      completed: 42,
-      total: 54,
-      unit: 'lessons completed',
-      breakdown: [
-        { subject: 'Physics', progress: 85 },
-        { subject: 'Mathematics', progress: 70 },
-        { subject: 'Chemistry', progress: 65 },
-        { subject: 'Biology', progress: 90 },
-      ],
-    },
-    {
-      id: 'course_outline',
-      title: 'Course Outline',
-      description: 'Progress through core syllabus modules',
-      icon: BookOpen,
-      color: 'bg-amber-500',
-      percentage: 60,
-      completed: 6,
-      total: 10,
-      unit: 'curriculum modules',
-      breakdown: [
-        { subject: 'Physics - Kinematics', progress: 100 },
-        { subject: 'Physics - Dynamics', progress: 60 },
-        { subject: 'Math - Calculus', progress: 50 },
-        { subject: 'Chemistry - Stoichiometry', progress: 75 },
-      ],
-    },
-    {
-      id: 'topic_outline',
-      title: 'Topic Outline Mastery',
-      description: 'Granular topic comprehension based on quiz outcomes',
-      icon: Layers,
-      color: 'bg-emerald-500',
-      percentage: 58,
-      completed: 28,
-      total: 48,
-      unit: 'topics mastered',
-      breakdown: [
-        { subject: 'Projectile Motion', progress: 92 },
-        { subject: 'Newton Laws', progress: 88 },
-        { subject: 'Derivatives & Limits', progress: 60 },
-        { subject: 'Molar Calculations', progress: 70 },
-      ],
-    },
-    {
-      id: 'questions_practice',
-      title: 'Question Practice',
-      description: 'Multiple choice & structured practice question accuracy',
-      icon: HelpCircle,
-      color: 'bg-purple-500',
-      percentage: 65,
-      completed: 340,
-      total: 520,
-      unit: 'questions attempted',
-      breakdown: [
-        { subject: 'Physics Practice', progress: 84 },
-        { subject: 'Math Practice', progress: 78 },
-        { subject: 'Chemistry Practice', progress: 62 },
-      ],
-    },
-  ]
+const SUBJECT_SCORES = [
+  { subject: 'Physics', percentage: 84, note: 'Strong in Kinematics' },
+  { subject: 'Biology', percentage: 80, note: 'Consistent lesson completion' },
+  { subject: 'Chemistry', percentage: 72, note: 'Complete Stoichiometry quiz' },
+  { subject: 'Mathematics', percentage: 64, note: 'Focus on Differential Calculus' },
+]
+
+export default function StudentProgressPage() {
+  const { progress, practice, streak } = MOCK_DASHBOARD_DATA
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      {/* Back to Dashboard Link */}
-      <div>
-        <Link
-          href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-brand-navy transition-colors bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Dashboard</span>
-        </Link>
-      </div>
-
-      {/* Page Header */}
-      <div className="bg-brand-navy text-white rounded-3xl p-6 md:p-8 shadow-card border border-brand-navy-light flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-        <div className="space-y-2">
-          <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">
-            Comprehensive Analytics
-          </span>
-          <h1 className="text-2xl md:text-3xl font-extrabold">Learning Progress Breakdown</h1>
-          <p className="text-slate-300 text-sm max-w-2xl">
-            Track your performance across video lectures, syllabus modules, topic mastery, and question practice.
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-[22px] font-extrabold tracking-tight text-brand-navy">
+            My Learning Progress
+          </h2>
+          <p className="mt-1 text-[13px] text-brand-muted">
+            Detailed breakdown across video watching, course outlines, topics, and question practice.
           </p>
         </div>
 
-        <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 flex items-center gap-4">
-          <div className="w-14 h-14 rounded-xl bg-brand-gold text-brand-navy flex items-center justify-center font-black text-2xl shadow-gold-glow">
+        <Link
+          href="/dashboard"
+          className="rounded-[9px] border border-brand-line bg-white px-4 py-2 text-[12px] font-bold text-brand-navy hover:border-brand-navy transition-colors"
+        >
+          ← Back to Dashboard
+        </Link>
+      </div>
+
+      {/* Top 4 KPI Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="rounded-card border border-brand-line bg-white p-4 shadow-subtle">
+          <div className="text-[11.5px] font-medium text-brand-muted">Overall System Progress</div>
+          <div className="mt-2 text-[25px] font-extrabold text-brand-navy">
             {progress.overallPercentage}%
           </div>
-          <div>
-            <span className="text-xs text-slate-300 uppercase tracking-wider block font-semibold">
-              Overall System
-            </span>
-            <span className="text-base font-bold text-white">Curriculum Completion</span>
+          <div className="mt-1 text-[11px] font-semibold text-brand-green">
+            {progress.weeklyTrendText}
           </div>
+        </div>
+        <div className="rounded-card border border-brand-line bg-white p-4 shadow-subtle">
+          <div className="text-[11.5px] font-medium text-brand-muted">Practice Accuracy</div>
+          <div className="mt-2 text-[25px] font-extrabold text-brand-navy">
+            {practice.accuracyPercentage}%
+          </div>
+          <div className="mt-1 text-[11px] font-semibold text-brand-green">
+            {practice.completedQuestionsCount} questions solved
+          </div>
+        </div>
+        <div className="rounded-card border border-brand-line bg-white p-4 shadow-subtle">
+          <div className="text-[11.5px] font-medium text-brand-muted">Active Learning Streak</div>
+          <div className="mt-2 text-[25px] font-extrabold text-brand-navy">
+            {streak.count} days
+          </div>
+          <div className="mt-1 text-[11px] font-semibold text-brand-gold-dark">
+            Keep momentum alive
+          </div>
+        </div>
+        <div className="rounded-card border border-brand-line bg-white p-4 shadow-subtle">
+          <div className="text-[11.5px] font-medium text-brand-muted">Tracked Dimensions</div>
+          <div className="mt-2 text-[25px] font-extrabold text-brand-navy">
+            {progress.dimensions.length}
+          </div>
+          <div className="mt-1 text-[11px] text-brand-muted">Extensible metric system</div>
         </div>
       </div>
 
-      {/* Progress Metric Dimensions Breakdown */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {detailedMetrics.map((metric) => {
-          const Icon = metric.icon
+      {/* Progress Dimensions Breakdown Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        {progress.dimensions.map((dim) => {
+          const Icon = ICON_MAP[dim.iconName || 'video'] || Video
           return (
             <div
-              key={metric.id}
-              className="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card space-y-6 flex flex-col justify-between"
+              key={dim.id}
+              className="rounded-card border border-brand-line bg-white p-5 shadow-card flex flex-col justify-between space-y-4"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className={`w-10 h-10 rounded-xl ${metric.color} text-white flex items-center justify-center shadow-sm`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-brand-navy">{metric.title}</h3>
-                      <p className="text-xs text-slate-500">{metric.description}</p>
-                    </div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-10 w-10 place-items-center rounded-[11px] bg-brand-gold-tint text-brand-gold-text">
+                    <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-xl font-extrabold text-brand-navy">{metric.percentage}%</span>
+                  <div>
+                    <h3 className="text-[15px] font-bold text-brand-navy">{dim.title}</h3>
+                    <p className="text-[11.5px] text-brand-muted">
+                      {dim.completedItems} / {dim.totalItems} {dim.unit}
+                    </p>
+                  </div>
                 </div>
-
-                <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                  <div
-                    className="bg-brand-navy h-full rounded-full transition-all duration-700"
-                    style={{ width: `${metric.percentage}%` }}
-                  />
-                </div>
-
-                <div className="text-xs font-semibold text-slate-600 flex justify-between">
-                  <span>{metric.completed} of {metric.total} {metric.unit}</span>
-                  <span className="text-emerald-600 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Active Track
-                  </span>
-                </div>
+                <span className="text-[18px] font-extrabold text-brand-navy">
+                  {dim.percentage}%
+                </span>
               </div>
 
-              <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-3">
-                <span className="text-[11px] font-bold uppercase text-slate-400 tracking-wider">
-                  Subject Breakdown
-                </span>
-                <div className="space-y-2">
-                  {metric.breakdown.map((item, idx) => (
-                    <div key={idx} className="space-y-1">
-                      <div className="flex justify-between text-xs font-semibold text-slate-700">
-                        <span>{item.subject}</span>
-                        <span>{item.progress}%</span>
-                      </div>
-                      <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                        <div
-                          className="bg-brand-gold h-full rounded-full"
-                          style={{ width: `${item.progress}%` }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
+              <div className="h-[6px] w-full overflow-hidden rounded-full bg-[#ECEEF1]">
+                <div
+                  className="h-full rounded-full bg-brand-gold"
+                  style={{ width: `${dim.percentage}%` }}
+                />
               </div>
             </div>
           )
         })}
+      </div>
+
+      {/* 2-Column Subject Performance + Action Plan (inspired by prototype Analytics) */}
+      <div className="grid grid-cols-1 xl:grid-cols-[1.4fr_1fr] gap-5">
+        <div className="rounded-card border border-brand-line bg-white p-5 sm:p-6 shadow-card">
+          <h3 className="text-[16px] font-bold text-brand-navy">Subject Performance</h3>
+          <p className="mt-0.5 text-[12px] text-brand-muted">
+            Combined completion and question accuracy across your subjects.
+          </p>
+
+          <div className="mt-5 space-y-4">
+            {SUBJECT_SCORES.map((item) => (
+              <div key={item.subject}>
+                <div className="flex items-center justify-between text-[12.5px]">
+                  <span className="font-bold text-brand-ink">{item.subject}</span>
+                  <span className="font-extrabold text-brand-navy">{item.percentage}%</span>
+                </div>
+                <div className="mt-1.5 h-[6px] w-full overflow-hidden rounded-full bg-[#ECEEF1]">
+                  <div
+                    className={`h-full rounded-full ${
+                      item.percentage >= 70 ? 'bg-brand-gold' : 'bg-brand-navy'
+                    }`}
+                    style={{ width: `${item.percentage}%` }}
+                  />
+                </div>
+                <div className="mt-1 text-[11px] text-brand-muted">{item.note}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-card border border-brand-line bg-white p-5 sm:p-6 shadow-card">
+          <h3 className="text-[16px] font-bold text-brand-navy">Recommended Action Plan</h3>
+          <p className="mt-0.5 text-[12px] text-brand-muted">
+            Focus your next study sessions where they count most.
+          </p>
+
+          <div className="mt-4 divide-y divide-[#F0F0F1]">
+            {[
+              {
+                step: '1',
+                title: 'Finish Projectile Motion lesson',
+                meta: 'Physics · 45% watched',
+                href: '/learn/physics-projectile-motion',
+              },
+              {
+                step: '2',
+                title: 'Complete 10 Mechanics questions',
+                meta: 'Practice · Build recall accuracy',
+                href: '/practice',
+              },
+              {
+                step: '3',
+                title: 'Continue Calculus Derivatives',
+                meta: 'Mathematics · 22 min lesson',
+                href: '/learn/math-calculus-derivatives',
+              },
+            ].map((item) => (
+              <div key={item.step} className="flex items-center gap-3 py-3.5">
+                <div className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-brand-gold-tint text-[13px] font-extrabold text-brand-gold-text">
+                  {item.step}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[12.5px] font-bold text-brand-ink">{item.title}</div>
+                  <div className="text-[11px] text-brand-muted">{item.meta}</div>
+                </div>
+                <Link
+                  href={item.href}
+                  className="inline-flex items-center gap-1 rounded-[8px] bg-brand-gold px-3 py-1.5 text-[11px] font-extrabold text-brand-navy hover:brightness-95"
+                >
+                  <span>Start</span>
+                  <ArrowRight className="h-3 w-3" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Assessment Results Table */}
+      <div className="rounded-card border border-brand-line bg-white p-5 sm:p-6 shadow-card">
+        <h3 className="text-[16px] font-bold text-brand-navy mb-4">Recent Practice Assessments</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[12.5px]">
+            <thead>
+              <tr className="border-b border-brand-line bg-[#FAFAFA] text-[10.5px] uppercase tracking-wider text-brand-muted">
+                <th className="px-3 py-3 font-bold">Assessment</th>
+                <th className="px-3 py-3 font-bold">Questions</th>
+                <th className="px-3 py-3 font-bold">Date</th>
+                <th className="px-3 py-3 font-bold">Score</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#F0F0F1]">
+              {(practice.recentAttempts || []).map((row) => (
+                <tr key={row.id} className="hover:bg-brand-bg/50">
+                  <td className="px-3 py-3.5 font-semibold text-brand-ink">
+                    {row.subject}: {row.topic}
+                  </td>
+                  <td className="px-3 py-3.5 text-brand-muted">{row.questionsCount}</td>
+                  <td className="px-3 py-3.5 text-brand-muted">{row.dateLabel}</td>
+                  <td className="px-3 py-3.5">
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-[10.5px] font-extrabold ${
+                        row.scorePercentage >= 75
+                          ? 'bg-brand-green-bg text-brand-green'
+                          : 'bg-[#F2F3F5] text-[#626773]'
+                      }`}
+                    >
+                      {row.scorePercentage}%
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   )

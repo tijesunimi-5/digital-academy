@@ -1,38 +1,55 @@
 'use client'
 
-import React from 'react'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import React, { useState } from 'react'
 import { RecommendedLessons } from '@/components/dashboard/RecommendedLessons'
 import { MOCK_DASHBOARD_DATA } from '@/services/dashboardService'
 
 export default function CoursesCatalogPage() {
   const { todayLesson, recommendedLessons } = MOCK_DASHBOARD_DATA
   const allLessons = [todayLesson, ...recommendedLessons]
+  const [filter, setFilter] = useState<string>('ALL')
+
+  const subjects = ['ALL', 'PHYSICS', 'MATHEMATICS', 'CHEMISTRY', 'BIOLOGY']
+
+  const visibleLessons =
+    filter === 'ALL'
+      ? allLessons
+      : allLessons.filter((l) => l.subject.toUpperCase() === filter)
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <div>
-        <Link
-          href="/dashboard"
-          className="inline-flex items-center gap-2 text-sm font-bold text-slate-600 hover:text-brand-navy transition-colors bg-white px-4 py-2 rounded-xl border border-slate-200 shadow-sm"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Dashboard</span>
-        </Link>
+    <div className="space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 className="text-[22px] font-extrabold tracking-tight text-brand-navy">
+            Courses & Lessons
+          </h2>
+          <p className="mt-1 text-[13px] text-brand-muted">
+            Structured video lessons across your active subjects. Pick up right where you left off.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          {subjects.map((sub) => (
+            <button
+              key={sub}
+              onClick={() => setFilter(sub)}
+              className={`rounded-full px-3.5 py-1.5 text-[11.5px] font-bold transition-all ${
+                filter === sub
+                  ? 'bg-brand-navy text-white'
+                  : 'border border-brand-line bg-white text-brand-muted hover:border-brand-navy/40 hover:text-brand-navy'
+              }`}
+            >
+              {sub === 'ALL' ? 'All Subjects' : sub.charAt(0) + sub.slice(1).toLowerCase()}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="bg-brand-navy text-white rounded-3xl p-6 md:p-8 shadow-card border border-brand-navy-light space-y-2">
-        <span className="text-xs font-bold text-brand-gold uppercase tracking-wider">
-          Curriculum Catalog
-        </span>
-        <h1 className="text-2xl md:text-3xl font-extrabold">All Courses & Lessons</h1>
-        <p className="text-slate-300 text-sm max-w-xl">
-          Browse interactive video lessons across Physics, Mathematics, Chemistry, and Biology.
-        </p>
-      </div>
-
-      <RecommendedLessons lessons={allLessons} title="Available Video Lessons" />
+      <RecommendedLessons
+        lessons={visibleLessons}
+        title={filter === 'ALL' ? 'All Available Lessons' : `${filter.charAt(0) + filter.slice(1).toLowerCase()} Lessons`}
+        subtitle={`${visibleLessons.length} lesson${visibleLessons.length === 1 ? '' : 's'} ready to watch`}
+      />
     </div>
   )
 }

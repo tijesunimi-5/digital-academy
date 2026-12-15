@@ -2,59 +2,78 @@ import React from 'react'
 
 export const DashboardSkeleton: React.FC = () => {
   return (
-    <div className="w-full space-y-8 animate-pulse p-4 md:p-8 max-w-7xl mx-auto">
-      {/* Header Skeleton */}
-      <div className="bg-brand-navy/5 rounded-2xl p-6 md:p-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6 border border-slate-200">
-        <div className="space-y-3 w-full md:w-1/2">
-          <div className="h-4 w-24 bg-slate-200 rounded"></div>
-          <div className="h-9 w-64 bg-slate-300 rounded-lg"></div>
-          <div className="h-4 w-48 bg-slate-200 rounded"></div>
+    <div className="space-y-5 animate-pulse">
+      {/* Hero Skeleton */}
+      <div className="h-[196px] rounded-hero bg-brand-navy/10 border border-brand-line p-7 flex flex-col lg:flex-row justify-between gap-6">
+        <div className="space-y-3 w-full max-w-md">
+          <div className="h-3 w-36 rounded bg-slate-200" />
+          <div className="h-7 w-64 rounded bg-slate-300" />
+          <div className="h-4 w-80 rounded bg-slate-200" />
+          <div className="h-9 w-40 rounded-[9px] bg-slate-300 mt-4" />
         </div>
-        <div className="h-24 w-full md:w-56 bg-slate-200 rounded-xl"></div>
+        <div className="h-[118px] w-full lg:w-[245px] rounded-[15px] bg-slate-200/80" />
       </div>
 
-      {/* Progress Overview Skeleton */}
-      <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-6 w-full md:w-auto">
-          <div className="w-24 h-24 rounded-full bg-slate-200"></div>
-          <div className="space-y-2">
-            <div className="h-6 w-36 bg-slate-300 rounded"></div>
-            <div className="h-4 w-56 bg-slate-200 rounded"></div>
+      {/* 4-Card KPI Strip Skeleton */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        {[1, 2, 3, 4].map((n) => (
+          <div
+            key={n}
+            className="h-[112px] rounded-card border border-brand-line bg-white p-4 space-y-3"
+          >
+            <div className="flex justify-between">
+              <div className="h-3 w-24 rounded bg-slate-200" />
+              <div className="h-8 w-8 rounded-[10px] bg-slate-200" />
+            </div>
+            <div className="h-6 w-20 rounded bg-slate-300" />
+            <div className="h-3 w-28 rounded bg-slate-200" />
+          </div>
+        ))}
+      </div>
+
+      {/* Asymmetric Today Lesson + Progress Ring Skeleton */}
+      <div className="grid grid-cols-1 xl:grid-cols-[1.55fr_1fr] gap-4">
+        <div className="h-[460px] rounded-card border border-brand-line bg-white overflow-hidden">
+          <div className="h-[220px] bg-slate-200" />
+          <div className="p-6 space-y-3">
+            <div className="h-3 w-40 rounded bg-slate-200" />
+            <div className="h-6 w-3/4 rounded bg-slate-300" />
+            <div className="h-12 w-full rounded bg-slate-100" />
+            <div className="h-9 w-36 rounded-[9px] bg-slate-300" />
           </div>
         </div>
-        <div className="h-10 w-36 bg-slate-200 rounded-lg w-full md:w-auto"></div>
-      </div>
-
-      {/* Today Lesson Skeleton */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-7 h-64 bg-slate-200 rounded-xl"></div>
-        <div className="lg:col-span-5 space-y-4">
-          <div className="h-5 w-24 bg-slate-200 rounded"></div>
-          <div className="h-8 w-full bg-slate-300 rounded"></div>
-          <div className="h-16 w-full bg-slate-200 rounded"></div>
-          <div className="space-y-2 pt-4">
-            <div className="h-4 w-full bg-slate-200 rounded"></div>
-            <div className="h-4 w-4/5 bg-slate-200 rounded"></div>
-            <div className="h-4 w-3/4 bg-slate-200 rounded"></div>
+        <div className="h-[460px] rounded-card border border-brand-line bg-white p-6 space-y-5">
+          <div className="h-5 w-32 rounded bg-slate-300" />
+          <div className="flex items-center gap-4">
+            <div className="h-[100px] w-[100px] rounded-full bg-slate-200 shrink-0" />
+            <div className="space-y-2 flex-1">
+              <div className="h-4 w-36 rounded bg-slate-300" />
+              <div className="h-10 w-full rounded bg-slate-200" />
+            </div>
           </div>
-          <div className="h-12 w-40 bg-slate-300 rounded-lg pt-2"></div>
+          <div className="space-y-3 pt-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-5 w-full rounded bg-slate-100" />
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Recommended Lessons Grid Skeleton */}
-      <div className="space-y-4">
-        <div className="h-6 w-48 bg-slate-200 rounded"></div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="h-64 bg-slate-200 rounded-xl"></div>
-          <div className="h-64 bg-slate-200 rounded-xl"></div>
-          <div className="h-64 bg-slate-200 rounded-xl"></div>
-        </div>
-      </div>
-
-      {/* Bottom Grid Skeleton */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="h-56 bg-slate-200 rounded-xl"></div>
-        <div className="h-56 bg-slate-200 rounded-xl"></div>
+      {/* 3-Card Recommended Lessons Skeleton */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {[1, 2, 3].map((n) => (
+          <div
+            key={n}
+            className="h-[270px] rounded-card border border-brand-line bg-white overflow-hidden"
+          >
+            <div className="h-[112px] bg-slate-200" />
+            <div className="p-4 space-y-3">
+              <div className="h-3 w-24 rounded bg-slate-200" />
+              <div className="h-5 w-4/5 rounded bg-slate-300" />
+              <div className="h-2 w-full rounded bg-slate-200 mt-4" />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   )

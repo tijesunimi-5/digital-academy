@@ -9,83 +9,88 @@ interface ProgressOverviewProps {
 
 export const ProgressOverview: React.FC<ProgressOverviewProps> = ({ progress }) => {
   const percentage = Math.min(100, Math.max(0, progress.overallPercentage))
-  const circumference = 2 * Math.PI * 36
-  const strokeDashoffset = circumference - (percentage / 100) * circumference
 
   return (
-    <div className="bg-white rounded-3xl p-6 md:p-8 border border-slate-200/80 shadow-card hover:shadow-card-hover transition-all">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
-        <div className="flex items-center gap-5">
-          <div className="relative w-20 h-20 md:w-24 md:h-24 flex items-center justify-center shrink-0">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 80 80">
-              <circle
-                cx="40"
-                cy="40"
-                r="36"
-                className="stroke-slate-100"
-                strokeWidth="7"
-                fill="transparent"
-              />
-              <circle
-                cx="40"
-                cy="40"
-                r="36"
-                className="stroke-brand-navy transition-all duration-1000 ease-out"
-                strokeWidth="7"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeDashoffset}
-                strokeLinecap="round"
-                fill="transparent"
-              />
-            </svg>
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-xl md:text-2xl font-black text-brand-navy leading-none">
-                {percentage}%
-              </span>
-            </div>
+    <div className="flex h-full flex-col justify-between rounded-card border border-brand-line bg-white p-5 sm:p-6 shadow-card">
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="text-[16px] font-bold text-brand-navy">Your Progress</h2>
+            <p className="mt-0.5 text-[12px] text-brand-muted">Overall curriculum completion</p>
           </div>
+          <span className="rounded-full bg-brand-gold-pill px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-brand-gold-text">
+            {progress.headline}
+          </span>
+        </div>
 
-          <div className="space-y-1">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-brand-gold"></span>
-              <h2 className="text-lg md:text-xl font-bold text-brand-navy">{progress.headline}</h2>
+        {/* Conic Gradient Circular Progress Ring (inspired by prototype) */}
+        <div className="my-5 flex items-center gap-5">
+          <Link
+            href="/progress"
+            className="group relative grid h-[104px] w-[104px] shrink-0 place-items-center rounded-full transition-transform hover:scale-[1.03]"
+            style={{
+              background: `conic-gradient(#D4AF37 0 ${percentage}%, #ECEEF1 ${percentage}% 100%)`,
+            }}
+            aria-label={`Overall progress ${percentage}%, click to view details`}
+          >
+            <div className="grid h-[78px] w-[78px] place-items-center rounded-full bg-white shadow-inner">
+              <div className="text-center">
+                <span className="block text-[21px] font-black tracking-tight text-brand-navy leading-none">
+                  {percentage}%
+                </span>
+                <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-wider text-brand-muted">
+                  Done
+                </span>
+              </div>
             </div>
-            <p className="text-slate-600 text-xs md:text-sm font-medium max-w-md">
+          </Link>
+
+          <div className="min-w-0 space-y-1.5">
+            <strong className="block text-[13.5px] font-bold text-brand-navy">
+              {percentage >= 60 ? "You're making steady progress" : 'Build your daily rhythm'}
+            </strong>
+            <p className="text-[12px] leading-relaxed text-brand-muted">
               {progress.supportingText}
             </p>
           </div>
         </div>
 
-        <Link
-          href="/progress"
-          className="inline-flex items-center justify-center gap-2 bg-slate-100 text-brand-navy hover:bg-brand-navy hover:text-white px-5 py-3 rounded-xl font-semibold text-sm transition-all duration-200 group shrink-0"
-        >
-          <span>View Progress Breakdown</span>
-          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-        </Link>
+        {/* Dimension Bars */}
+        {progress.dimensions && progress.dimensions.length > 0 && (
+          <div className="space-y-3 border-t border-brand-line pt-4">
+            {progress.dimensions.slice(0, 4).map((dim) => (
+              <div key={dim.id}>
+                <div className="flex items-center justify-between text-[12px]">
+                  <span className="font-semibold text-brand-ink">{dim.title}</span>
+                  <span className="font-bold text-brand-navy">
+                    {dim.percentage}%{' '}
+                    <span className="text-[10.5px] font-normal text-brand-muted">
+                      ({dim.completedItems}/{dim.totalItems})
+                    </span>
+                  </span>
+                </div>
+                <div className="mt-1.5 h-[6px] w-full overflow-hidden rounded-full bg-[#ECEEF1]">
+                  <div
+                    className="h-full rounded-full bg-brand-gold transition-all duration-700"
+                    style={{ width: `${dim.percentage}%` }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
-      {progress.dimensions && progress.dimensions.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6">
-          {progress.dimensions.slice(0, 4).map((dim) => (
-            <div
-              key={dim.id}
-              className="bg-slate-50 rounded-xl p-3.5 border border-slate-100 flex flex-col justify-between"
-            >
-              <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
-                <span className="font-semibold text-slate-700 truncate">{dim.title}</span>
-                <span className="font-bold text-brand-navy">{dim.percentage}%</span>
-              </div>
-              <div className="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
-                <div
-                  className="bg-brand-gold h-full rounded-full transition-all duration-500"
-                  style={{ width: `${dim.percentage}%` }}
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      {/* Route to /progress */}
+      <div className="mt-5 pt-4 border-t border-brand-line">
+        <Link
+          href="/progress"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-[9px] border border-brand-line bg-white px-4 py-2.5 text-[12px] font-bold text-brand-navy hover:border-brand-navy hover:bg-brand-navy hover:text-white transition-all group"
+        >
+          <span>View Detailed Progress</span>
+          <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+        </Link>
+      </div>
     </div>
   )
 }
